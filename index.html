@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ВӀов • Башни Ингушетии</title>
+    <meta name="description" content="ВӀов — информационно-исторический справочник по средневековым башенным комплексам Ингушетии: Вовнушки, Эрзи, Эгикал, Таргим, Пялинг, Хамхи, Фуртоуг.">
     <link href="https://googleapis.com" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -62,10 +63,10 @@
         <section id="contacts" class="section">
             <div class="container contact-split">
                 <div><h2 class="section__title">ОСТАЛИСЬ ВОПРОСЫ<br><span class="text-muted">ПО МАРШРУТАМ?</span></h2><p class="section__desc">Напишите нам, если хотите уточнить координаты комплексов или предложить объект.</p></div>
-                <form id="contactForm" class="form">
-                    <input type="text" id="userName" class="form__input" placeholder="Ваше имя" required>
-                    <input type="email" id="userEmail" class="form__input" placeholder="Ваш Email" required>
-                    <textarea id="userMessage" class="form__input" rows="3" placeholder="Сообщение..." required></textarea>
+                <form id="contactForm" class="form" action="https://formspree.io/f/mdegvwod" method="POST">
+                    <input type="text" id="userName" name="name" class="form__input" placeholder="Ваше имя" required>
+                    <input type="email" id="userEmail" name="email" class="form__input" placeholder="Ваш Email" required>
+                    <textarea id="userMessage" name="message" class="form__input" rows="3" placeholder="Сообщение..." required></textarea>
                     <button type="submit" class="btn--light">Отправить сообщение ↗</button>
                     <p id="formStatus" class="form__status"></p>
                 </form>
