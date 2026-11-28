@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ВӀов • Башни Ингушетии</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header__inner">
+            <a href="#" class="logo">ВӀОВ • ИНГУШЕТИЯ</a>
+            <button class="burger" id="burgerBtn">☰</button>
+            <nav class="nav" id="navMenu">
+                <a href="#hero" class="nav__link">Главная</a>
+                <a href="#catalog" class="nav__link">Комплексы</a>
+                <a href="#features" class="nav__link">Зодчество</a>
+                <a href="#contacts" class="nav__link">Связаться</a>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section id="hero" class="hero">
+            <div class="hero__bg"><img src="images/hero-bg.jpg" alt="Горы" onerror="this.style.display='none'"><div class="hero__overlay"></div></div>
+            <div class="container hero__content">
+                <div class="hero__main">
+                    <h1 class="hero__title">ИССЛЕДУЕМ,<br>СОХРАНЯЕМ<br>И ПОКАЗЫВАЕМ<br>БАШНИ ИНГУШЕТИИ</h1>
+                    <p class="hero__subtitle">Цифровой архив средневекового каменного зодчества Джейрахского и Ассинского ущелий.</p>
+                    <a href="#catalog" class="btn--light">Перейти к объектам ↗</a>
+                </div>
+                <div class="hero__bottom"><span>• Джейрахско-Ассинский заповедник</span><span>• Памятники архитектуры VIII–XVII веков</span></div>
+            </div>
+        </section>
+        <section id="catalog" class="section">
+            <div class="container">
+                <div class="section__header">
+                    <div><h2 class="section__title">КОМПЛЕКСЫ<br><span class="text-muted">И ГЕОГРАФИЯ<br>НАСЛЕДИЯ</span></h2><p class="section__desc">Уникальные оборонно-жилые ансамбли, вписанные в горный рельеф Кавказа.</p></div>
+                    <div class="controls">
+                        <div class="filters"><button class="filter-btn active" data-filter="all">Все (11)</button><button class="filter-btn" data-filter="castle">Замки и храмы</button><button class="filter-btn" data-filter="settlement">Поселения</button><button class="filter-btn" data-filter="watch">Боевые</button></div>
+                        <input type="text" id="searchInput" class="search-input" placeholder="Поиск объекта...">
+                    </div>
+                </div>
+                <div class="staggered-grid" id="cardsGrid"></div>
+            </div>
+        </section>
+        <section id="features" class="section section--bordered">
+            <div class="container">
+                <div class="grid-table">
+                    <div class="grid-cell"><h2 class="section__title">КАК СТРОИЛИ<br>ИНГУШСКИЕ<br>ЗОДЧИЕ</h2></div>
+                    <div class="grid-cell grid-cell--empty"></div>
+                    <div class="grid-cell grid-cell--photo"><img src="images/vovnushki.jpg" alt="Детали" onerror="this.style.display='none'"></div>
+                    <div class="grid-cell"><span class="cell-num">01 / КЛАДКА</span><h3 class="cell-title">СТРОИТЕЛЬСТВО ИЗНУТРИ</h3><p class="cell-text">Башни возводились без наружных лесов изнутри на известковом растворе.</p></div>
+                    <div class="grid-cell"><span class="cell-num">02 / ПРОПОРЦИИ</span><h3 class="cell-title">ЗОЛОТОЕ СЕЧЕНИЕ</h3><p class="cell-text">Боевые башни (ВӀов) достигали высоты 25–30 метров при ширине основания 5 метров.</p></div>
+                    <div class="grid-cell grid-cell--empty"></div>
+                    <div class="grid-cell grid-cell--empty"></div>
+                    <div class="grid-cell"><span class="cell-num">03 / КРОВЛЯ</span><h3 class="cell-title">МАЬЛХА КАШ</h3><p class="cell-text">Пирамидально-ступенчатая крыша из сланцевых плит увенчивалась белым камнем — цӀув.</p></div>
+                    <div class="grid-cell"><span class="cell-num">04 / СИМВОЛЫ</span><h3 class="cell-title">ПЕТРОГЛИФЫ</h3><p class="cell-text">На фасадах выбивались солярные знаки, спирали, лабиринты и клейма мастеров.</p></div>
+                </div>
+            </div>
+        </section>
+        <section id="contacts" class="section">
+            <div class="container contact-split">
+                <div><h2 class="section__title">ОСТАЛИСЬ ВОПРОСЫ<br><span class="text-muted">ПО МАРШРУТАМ?</span></h2><p class="section__desc">Напишите нам, если хотите уточнить координаты комплексов или предложить объект.</p></div>
+                <form id="contactForm" class="form">
+                    <input type="text" id="userName" class="form__input" placeholder="Ваше имя" required>
+                    <input type="email" id="userEmail" class="form__input" placeholder="Ваш Email" required>
+                    <textarea id="userMessage" class="form__input" rows="3" placeholder="Сообщение..." required></textarea>
+                    <button type="submit" class="btn--light">Отправить сообщение ↗</button>
+                    <p id="formStatus" class="form__status"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+    <footer class="footer"><div class="container footer__inner"><span>© 2026 ВӀОВ • АРХИТЕКТУРНОЕ НАСЛЕДИЕ ИНГУШЕТИИ</span><span>УЧЕБНЫЙ ПРОЕКТ • РЕСПУБЛИКА ИНГУШЕТИЯ</span></div></footer>
+    <div class="modal" id="modal">
+        <div class="modal__content">
+            <button class="modal__close" id="closeModal">×</button>
+            <img id="modalImg" src="" alt="" class="modal__img" onerror="this.style.display='none'">
+            <div class="modal__body">
+                <span id="modalMeta" class="modal__meta"></span>
+                <h3 id="modalTitle" class="modal__title"></h3>
+                <div class="modal__badges"><span id="modalDate" class="modal__date"></span><span id="modalRestor" class="modal__date"></span></div>
+                <p id="modalDesc" class="modal__desc"></p>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
