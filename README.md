@@ -4,7 +4,7 @@
 
 ## Ссылки проекта
 * **Рабочий сайт:** https://lyanovahalid-pixel.github.io/ingushetia-towers/
-* **Презентация:** [Открыть презентацию](presentation.pdf)
+* **Презентация:** [Открыть презентацию](presentation.pdf.pdf)
 
 ## Видеодемонстрация работы сайта
 
